@@ -1,0 +1,26 @@
+{
+  "SCKEY": "",
+  "SENDKEY": "",
+  "MERGE_PUSH": "",
+
+  "BILIBILI": [
+    {
+      "coin_num": 0,
+      "coin_type": 1,
+      "cookie": "SESSDATA=xxxxxx; bili_jct=xxxxxx; DedeUserID=xxxxxx; ...",
+      "silver2coin": false
+    }
+  ],
+
+  "FNNASCLUB": [
+    {
+      "cookie": "xxxxxx"
+    }
+  ],
+
+  "YOUDAO": [
+    {
+      "cookie": "YNOTE_PERS=xxxxxx; YNOTE_SESS=xxxxxx; ..."
+    }
+  ]
+}
