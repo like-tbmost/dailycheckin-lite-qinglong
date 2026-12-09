@@ -160,8 +160,6 @@ python3 /ql/data/scripts/dailycheckin-lite-qinglong/optional/cookie_keeper.py
 
 ## 四、可选：脚本自动更新（青龙定时任务）
 
-原版青龙有一个名为 **`Dailycheckin（脚本更新）`** 的定时任务，每天 0 点执行 `pip3 install dailycheckin --upgrade` 来升级 pip 安装的包。**精简版不要照搬这条命令**——精简版的源码已经放在本仓库里、不依赖 pip 安装的 `dailycheckin` 包，pip 升级对它是无效的。精简版的更新方式是拉取本仓库的最新代码，两种方式任选其一：
-
 ### 方式 A：青龙「脚本管理 → 新建仓库」自带更新（推荐）
 
 如果你是按第二章第 1 步用「新建仓库」导入本仓库的，青龙在仓库列表里自带「更新」按钮，也可设置定时拉取，无需再单独建任务。
