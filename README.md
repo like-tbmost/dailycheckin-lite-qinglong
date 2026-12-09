@@ -1,6 +1,6 @@
 # dailycheckin-lite · 青龙面板精简版
 
-> 只保留 **BILIBILI（哔哩哔哩）／FNNASCLUB（飞牛 NAS 论坛）／YOUDAO（有道云笔记）** 三个签到模块。
+> 只保留 **BILIBILI（哔哩哔哩）／ALIYUN（阿里云盘）／FNNASCLUB（飞牛 NAS 论坛）／YOUDAO（有道云笔记）** 四个签到模块。
 > 由 **[@like-tbmost](https://github.com/like-tbmost)** 从 `dailycheckin` 整理，专注青龙面板部署与分享。
 
 ---
@@ -17,11 +17,12 @@
 
 原版 `dailycheckin` 支持几十个站点，一次运行会全部请求。实际使用中常见的问题是：部分站点接口变更或需要额外配置，每天在日志里刷一堆失败，既干扰排查也拉长执行时间。
 
-本版本只保留当前**确实能稳定跑通**的三个模块：
+本版本只保留当前**确实能稳定跑通**的四个模块：
 
 | 模块 | 站点 | 配置项 |
 | --- | --- | --- |
 | `BILIBILI` | 哔哩哔哩（漫画/直播签到、投币、观看/分享任务等） | `cookie`、`coin_num`、`coin_type`、`silver2coin` |
+| `ALIYUN` | 阿里云盘签到领容量 | `refresh_token` |
 | `FNNASCLUB` | 飞牛 NAS 论坛打卡 | `cookie` |
 | `YOUDAO` | 有道云笔记空间奖励 | `cookie` |
 
@@ -42,9 +43,10 @@
 ├── dailycheckin.sh          # 定时任务执行入口
 ├── config.example.json      # 配置示例（只读参考）
 ├── requirements.txt
-├── dailycheckin_lite/       # 三个签到模块的源码
+├── dailycheckin_lite/       # 四个签到模块的源码
 │   ├── main.py
 │   ├── configs.py
+│   ├── aliyun/main.py
 │   ├── bilibili/main.py
 │   ├── fnnasclub/main.py
 │   ├── youdao/main.py
@@ -63,9 +65,10 @@ cd /ql/data/scripts/dailycheckin-lite-qinglong
 cp config.example.json config.json
 ```
 
-然后编辑 `config.json`，把三个 `cookie` 换成你自己的。获取方式：
+然后编辑 `config.json`，把里面的占位值换成你自己的。获取方式：
 
 - **B 站**：浏览器登录 bilibili.com → F12 → Network → 随便点一个 api 请求 → 复制请求头里的完整 `Cookie`（必须含 `SESSDATA` 和 `bili_jct`）。
+- **阿里云盘**：填入 `refresh_token`（不是 Cookie）。安卓端抓包或抓登录接口返回里的 `refresh_token` 字段；该值长期有效，程序会自动用它换取 access_token。
 - **飞牛论坛**：登录 club.fnnas.com → F12 → 复制请求头里的完整 `Cookie`。
 - **有道云笔记**：浏览器登录 note.youdao.com → F12 → 复制请求头里的完整 `Cookie`（必须含 `YNOTE_PERS`）。
 
@@ -85,9 +88,10 @@ cp config.example.json config.json
 先点一次「运行」手动测试，日志里应看到：
 
 ```
-当前版本: 1.0.0
+当前版本: 1.1.0
 使用配置文件路径: ...
 「Bilibili」账号数 : 1
+「阿里云盘」账号数 : 1
 「飞牛Nas论坛」账号数 : 1
 「有道云笔记」账号数 : 1
 ...
@@ -104,6 +108,10 @@ cp config.example.json config.json
   "BILIBILI": [
     {"coin_num": 0, "coin_type": 1, "cookie": "第一个B站账号的完整Cookie", "silver2coin": false},
     {"coin_num": 0, "coin_type": 1, "cookie": "第二个B站账号的完整Cookie", "silver2coin": false}
+  ],
+  "ALIYUN": [
+    {"refresh_token": "第一个阿里云盘账号的refresh_token"},
+    {"refresh_token": "第二个阿里云盘账号的refresh_token"}
   ],
   "FNNASCLUB": [
     {"cookie": "第一个飞牛账号Cookie"},
@@ -167,6 +175,6 @@ sh dailycheckin.sh
 ## 📄 版权归属说明
 
 - 本项目的签到模块源代码基于开源项目 **[Sitoi/dailycheckin](https://github.com/Sitoi/dailycheckin)**，原作者 **Sitoi**，采用 **MIT License** 开源，版权归原作者所有。
-- 本仓库由 **[@like-tbmost](https://github.com/like-tbmost)** 整理，仅做**精简（只保留 BILIBILI / FNNASCLUB / YOUDAO）、青龙部署适配、独立包改造与文档补充**，并已将源码中的作者/项目地址信息替换为整理者信息；原源码著作权仍归原作者 Sitoi。
+- 本仓库由 **[@like-tbmost](https://github.com/like-tbmost)** 整理，仅做**精简（只保留 BILIBILI / ALIYUN / FNNASCLUB / YOUDAO）、青龙部署适配、独立包改造与文档补充**，并已将源码中的作者/项目地址信息替换为整理者信息；原源码著作权仍归原作者 Sitoi。
 - 原项目完整版权声明与许可条款见 [`LICENSE`](LICENSE) 文件，该声明与条款在任何分发中均予保留。
 - 本仓库为个人使用整理分享，如有侵权请联系删除。
