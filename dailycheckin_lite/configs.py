@@ -2,6 +2,7 @@ import json
 import os
 
 from dailycheckin_lite import CheckIn
+from dailycheckin_lite.aliyun.main import AliYun
 from dailycheckin_lite.bilibili.main import BiliBili
 from dailycheckin_lite.fnnasclub.main import FnNasClub
 from dailycheckin_lite.youdao.main import YouDao
