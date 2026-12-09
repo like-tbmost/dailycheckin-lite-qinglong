@@ -11,4 +11,4 @@ if ! python3 -c 'import requests' >/dev/null 2>&1; then
   python3 -m pip install -q -r requirements.txt
 fi
 
-exec python3 -m dailycheckin_lite.main --include BILIBILI FNNASCLUB YOUDAO "$@"
+exec python3 -m dailycheckin_lite.main --include BILIBILI ALIYUN FNNASCLUB YOUDAO "$@"
