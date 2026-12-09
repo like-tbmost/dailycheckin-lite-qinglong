@@ -12,6 +12,12 @@
     }
   ],
 
+  "ALIYUN": [
+    {
+      "refresh_token": "xxxxxx"
+    }
+  ],
+
   "FNNASCLUB": [
     {
       "cookie": "xxxxxx"
